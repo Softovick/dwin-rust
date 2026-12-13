@@ -76,7 +76,7 @@ cargo run --all-features --bin dwin-demo -- --port COM3 \
 
 ## Релизы
 
-Каждый тег собирает GitHub Release: пакет/бинарники, `firmware.img` и `DWIN_SET.zip` для
+Каждый тег собирает GitHub Release: пакет/бинарники, `firmware.img.gz` (`gunzip` перед записью) и `DWIN_SET.zip` для
 демо-панели 480×320 T5L1, а также архив демо. В образе лежит CFG этой панели; для другого
 дисплея замените его вендорным CFG.
 

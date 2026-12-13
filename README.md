@@ -76,7 +76,7 @@ exercise the 256 KiB slot workaround.
 
 ## Releases
 
-Every tag builds a GitHub Release with the package/executables, `firmware.img` and
+Every tag builds a GitHub Release with the package/executables, `firmware.img.gz` (gunzip before writing) and
 `DWIN_SET.zip` for the 480×320 T5L1 demo panel, and a demo bundle. The image carries a CFG
 for that panel; replace it with the vendor CFG before using another display.
 
