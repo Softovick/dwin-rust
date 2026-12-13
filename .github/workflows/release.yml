@@ -43,7 +43,7 @@ jobs:
           gzip -9 firmware.img
           cp firmware.img.gz dist/
           (cd out && zip -r ../dist/DWIN_SET.zip DWIN_SET)
-          zip -r dist/dwin-rust-demo.zip demo out/ui.json out/lang.json
+          zip -r dist/dwin-rust-demo.zip demo out/DWIN_SET out/ui.json out/lang.json
       - uses: actions/upload-artifact@v4
         with:
           name: firmware
