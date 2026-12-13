@@ -1,0 +1,12 @@
+/target/
+out/
+*.img
+.idea/
+.vscode/
+
+# release artifacts
+dist/
+
+out_rel/
+out_splash/
+_splash_out/

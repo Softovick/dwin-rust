@@ -1,0 +1,37 @@
+[package]
+name = "dwin"
+version = "0.1.0"
+edition = "2021"
+description = "DWIN DGUS II display serial protocol, client and declarative firmware compiler"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/softovick/dwin-rust"
+rust-version = "1.82"
+
+[dependencies]
+serialport = { version = "4", optional = true, default-features = false }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_yaml = { version = "0.9", optional = true }
+image = { version = "0.25", optional = true, default-features = false, features = ["png", "jpeg", "bmp"] }
+jpeg-encoder = { version = "0.6", optional = true }
+serde_json = { version = "1", optional = true }
+libc = { version = "0.2", optional = true }
+ab_glyph = { version = "0.2", optional = true }
+
+[features]
+default = ["std", "serial", "adv"]
+std = []
+serial = ["dep:serialport"]
+adv = ["dep:serde", "dep:serde_yaml", "dep:image", "dep:jpeg-encoder", "dep:serde_json", "dep:ab_glyph", "std"]
+demo = ["dep:serde_json", "dep:libc", "std"]
+
+[[bin]]
+name = "dwin"
+path = "src/bin/dwin.rs"
+required-features = ["std", "serial", "adv"]
+
+[[bin]]
+name = "dwin-demo"
+path = "src/bin/dwin-demo.rs"
+required-features = ["std", "serial", "adv", "demo"]
+
+[dev-dependencies]

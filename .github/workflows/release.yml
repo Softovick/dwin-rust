@@ -1,0 +1,63 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  binaries:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --all-features --bin dwin --bin dwin-demo
+      - name: Pack
+        shell: bash
+        run: |
+          mkdir -p dist
+          ext=""; [ "${{ runner.os }}" = "Windows" ] && ext=".exe"
+          cp "target/release/dwin$ext" "dist/dwin-${{ runner.os }}-${{ runner.arch }}$ext"
+          cp "target/release/dwin-demo$ext" "dist/dwin-demo-${{ runner.os }}-${{ runner.arch }}$ext"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaries-${{ matrix.os }}
+          path: dist/*
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --all-features --bin dwin
+      - name: Build demo firmware
+        run: |
+          mkdir -p dist
+          ./target/release/dwin build demo/project.yaml out
+          ./target/release/dwin disk out/DWIN_SET firmware.img --size 64 --with-cfg
+          cp firmware.img dist/
+          (cd out && zip -r ../dist/DWIN_SET.zip DWIN_SET)
+          zip -r dist/dwin-rust-demo.zip demo out/ui.json out/lang.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: dist/*
+  publish:
+    needs: [binaries, firmware]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
+          overwrite_files: true
