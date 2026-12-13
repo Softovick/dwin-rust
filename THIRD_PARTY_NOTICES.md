@@ -17,3 +17,5 @@ GPL-3.0-only and this project uses the MIT option. Run `cargo metadata` for the 
 resolved graph.
 
 The demo font is Liberation Sans, SIL Open Font License 1.1 (see `demo/assets/OFL.txt`).
+
+This software is based in part on the work of the Independent JPEG Group.
